@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kitty — household budget planner in pounds</title>
+  <meta name="description" content="Plan your household budget in GBP: income against spending, weekly and monthly breakdowns, savings goals, a spending tracker and calculators. Works offline; your figures stay on your device.">
+  <meta name="theme-color" content="#1d3a2f">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#view">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="Kitty home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="9" width="22" height="19" rx="5" fill="currentColor"/><rect x="8" y="4" width="16" height="6" rx="2" fill="#e3a72f"/><text x="16" y="24" font-size="13" font-family="Georgia, serif" text-anchor="middle" fill="#fdf8ee">£</text></svg>
+      <span><b>Kitty</b><small id="household-name">Household budget</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/" data-route="overview">Overview</a>
+      <a href="#/budget" data-route="budget">Budget</a>
+      <a href="#/breakdown" data-route="breakdown">Weekly &amp; monthly</a>
+      <a href="#/spending" data-route="spending">Spending</a>
+      <a href="#/goals" data-route="goals">Savings goals</a>
+      <a href="#/calculators" data-route="calculators">Calculators</a>
+      <a href="#/guide" data-route="guide">Money guide</a>
+      <a href="#/data" data-route="data">Your data</a>
+    </nav>
+  </header>
+  <main id="view" class="view" tabindex="-1">
+    <noscript><p class="card">Kitty needs JavaScript switched on to work out your budget.</p></noscript>
+  </main>
+  <footer class="footer">
+    <p>All figures in pounds sterling (GBP). Your budget is saved only in this browser and works offline — nothing is sent anywhere.</p>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <!-- Browsers block ES modules on file:// pages; if main.js can't load, run the same code as one classic script. -->
+  <script type="module" src="js/main.js" onerror="var s=document.createElement('script');s.src='js/kitty-offline.min.js';document.body.appendChild(s)"></script>
+</body>
+</html>
